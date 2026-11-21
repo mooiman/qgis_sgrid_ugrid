@@ -1851,6 +1851,7 @@ void sgrid_ugrid::unload()
     for (size_t i = 0; i < m_grid_file.size(); ++i)
     {
         delete m_grid_file[i];
+        m_grid_file[i] = nullptr;
     }
 
     if (MapTimeManagerWindow::get_count() != 0)

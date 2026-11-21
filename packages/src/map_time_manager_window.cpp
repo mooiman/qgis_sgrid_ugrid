@@ -42,7 +42,6 @@ MapTimeManagerWindow::MapTimeManagerWindow(QgisInterface * QGisIface, GRID * gri
     m_MyCanvas->set_grid_file(m_grid_file);
     m_q_times = m_grid_file->get_qdt_times();
     m_vars = m_grid_file->get_variables();  // before create window
-    create_window(); //QMessageBox::information(0, "Information", "DockWindow::DockWindow()");
     m_MyCanvas->empty_caches();
     m_current_step = 0;
 
@@ -62,6 +61,8 @@ MapTimeManagerWindow::MapTimeManagerWindow(QgisInterface * QGisIface, GRID * gri
     mLegendOverlay = NumericLegendOverlay::getInstance(qgs_map_canvas);
     mLegendOverlay->setTitle("My Numeric Legend");
     mLegendOverlay->setRange(0.0, 100.0);
+
+    create_window();
     mLegendOverlay->setRamp(mRampButton->colorRamp());
     m_MyCanvas->setRamp(mRampButton->colorRamp());
 
@@ -799,7 +800,7 @@ QVBoxLayout * MapTimeManagerWindow::create_scalar_selection_1d_2d_3d()
     m_crb_check->setChecked(true);
     mRampButton = new QgsColorRampButton();
     mRampButton->setShowNull(false);
-    mRampButton->setColorRamp(QgsStyle::defaultStyle()->colorRamp("Turbo"));
+    mRampButton->setColorRampFromName("Turbo");
     mRampButton->setMaximumWidth(300);
 
     row += 1;
@@ -822,9 +823,6 @@ QVBoxLayout * MapTimeManagerWindow::create_scalar_selection_1d_2d_3d()
 }
 void MapTimeManagerWindow::color_ramped_changed()
 {
-    if (!mRampButton || !mLegendOverlay)
-        return;
-
     QgsColorRamp* buttonRamp = mRampButton->colorRamp();
     if (!buttonRamp)
         return;
@@ -936,7 +934,7 @@ QVBoxLayout * MapTimeManagerWindow::create_vector_selection_2d_3d()
         m_crb_check_vec = new QCheckBox();  // color ramp button check box
         mRampButton_vec = new QgsColorRampButton();
         mRampButton_vec->setShowNull(false);
-        mRampButton_vec->setColorRamp(QgsStyle::defaultStyle()->colorRamp("Turbo"));
+        mRampButton->setColorRampFromName("Turbo");
         mRampButton_vec->setMaximumWidth(300);
 
         row += 1;
@@ -995,9 +993,6 @@ void MapTimeManagerWindow::show_hide_overlay_unit_vector()
 }
 void MapTimeManagerWindow::color_ramped_changed_dir()
 {
-    if (!mRampButton_vec || !mLegendOverlay)
-        return;
-
     QgsColorRamp* buttonRamp = mRampButton_vec->colorRamp();
     if (!buttonRamp)
         return;

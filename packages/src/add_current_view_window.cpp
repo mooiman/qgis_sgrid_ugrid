@@ -206,11 +206,11 @@ void AddCurrentViewWindow::create_vector_layer()
         QgsSimpleMarkerSymbolLayer * simple_marker = new QgsSimpleMarkerSymbolLayer();
         simple_marker->setStrokeStyle(Qt::NoPen);
 
-        QgsSymbol * marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
+        std::unique_ptr<QgsSymbol> marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
         marker->changeSymbolLayer(0, simple_marker);
         //set up a renderer for the layer
-        QgsSingleSymbolRenderer *mypRenderer = new QgsSingleSymbolRenderer(marker);
-        vl->setRenderer(mypRenderer);
+        std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(marker.release()));
+        vl->setRenderer(mypRenderer.release());
 
         add_layer_to_group(vl, treeGroup);
         //connect(vl, SIGNAL(crsChanged()), this, SLOT(CrsChanged()));  // changing coordinate system of a layer

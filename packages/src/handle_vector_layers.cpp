@@ -213,12 +213,12 @@ void HVL::create_vector_layer_nodes(QString fname, QString layer_name, struct _f
                     simple_marker->setFillColor(QColor(0, 0, 1));  // mesh node point
                 }
 
-                QgsSymbol * marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
+                std::unique_ptr<QgsSymbol> marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
                 marker->changeSymbolLayer(0, simple_marker);
 
                 //set up a renderer for the layer
-                QgsSingleSymbolRenderer *mypRenderer = new QgsSingleSymbolRenderer(marker);
-                vl->setRenderer(mypRenderer);
+                std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(marker.release()));
+                vl->setRenderer(mypRenderer.release());
             }
             vl->blockSignals(false);
 
@@ -301,16 +301,17 @@ void HVL::create_vector_layer_data_on_edges(QString fname, _variable * var, stru
             vl->serverProperties()->setTitle(layer_name + ": " + fname);
             setLabelFontSize(vl, 8);
 
-            QgsSimpleLineSymbolLayer * line_marker = new QgsSimpleLineSymbolLayer();
+            std::unique_ptr<QgsSimpleLineSymbolLayer> line_marker = std::make_unique<QgsSimpleLineSymbolLayer>();
+
             line_marker->setWidth(0.5);
             line_marker->setColor(QColor(200, 2000, 200));
 
-            QgsSymbol * symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
-            symbol->changeSymbolLayer(0, line_marker);
+            std::unique_ptr<QgsSymbol> symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
+            symbol->changeSymbolLayer(0, line_marker.release());
 
             //set up a renderer for the layer
-            QgsSingleSymbolRenderer *mypRenderer = new QgsSingleSymbolRenderer(symbol);
-            vl->setRenderer(mypRenderer);
+            std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(symbol.release()));
+            vl->setRenderer(mypRenderer.release());
             vl->blockSignals(false);
 
             add_layer_to_group(vl, treeGroup);
@@ -388,7 +389,7 @@ void HVL::create_vector_layer_edge_type(QString fname, _variable * var, struct _
                     vl->serverProperties()->setTitle(layer_name + ": " + fname);
                     setLabelFontSize(vl, 8);
 
-                    QgsSimpleLineSymbolLayer* line_marker = new QgsSimpleLineSymbolLayer();
+                    std::unique_ptr<QgsSimpleLineSymbolLayer> line_marker = std::make_unique<QgsSimpleLineSymbolLayer>();
                     if (i == 0) {
                         line_marker->setWidth(0.5);
                         line_marker->setColor(QColor(1, 1, 1));
@@ -406,12 +407,12 @@ void HVL::create_vector_layer_edge_type(QString fname, _variable * var, struct _
                         line_marker->setColor(QColor(50, 50, 50));
                     }
 
-                    QgsSymbol* symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
-                    symbol->changeSymbolLayer(0, line_marker);
+                    std::unique_ptr<QgsSymbol> symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
+                    symbol->changeSymbolLayer(0, line_marker.release());
 
                     //set up a renderer for the layer
-                    QgsSingleSymbolRenderer* mypRenderer = new QgsSingleSymbolRenderer(symbol);
-                    vl->setRenderer(mypRenderer);
+                    std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(symbol.release()));
+                    vl->setRenderer(mypRenderer.release());
                     vl->blockSignals(false);
 
                     add_layer_to_group(vl, treeGroup);
@@ -494,14 +495,14 @@ void HVL::create_vector_layer_data_on_nodes(QString fname, _variable * var, stru
             QgsSimpleMarkerSymbolLayer * simple_marker = new QgsSimpleMarkerSymbolLayer();
             simple_marker->setStrokeStyle(Qt::NoPen);
 
-            QgsSymbol * marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
+            std::unique_ptr<QgsSymbol> marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
             marker->changeSymbolLayer(0, simple_marker);
             //set up a renderer for the layer
             if (true)
             {
                 // previous
-                QgsSingleSymbolRenderer * myRend = new QgsSingleSymbolRenderer(marker);
-                vl->setRenderer(myRend);
+                std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(marker.release()));
+                vl->setRenderer(mypRenderer.release());
             }
             else
             {
@@ -628,16 +629,16 @@ void HVL::create_vector_layer_geometry(QString fname, QString layer_name, struct
 
             if (layer_name == QString("Mesh1D geometry"))
             {
-                QgsSimpleLineSymbolLayer * line_marker = new QgsSimpleLineSymbolLayer();
+                std::unique_ptr<QgsSimpleLineSymbolLayer> line_marker = std::make_unique<QgsSimpleLineSymbolLayer>();
                 line_marker->setWidth(0.5);
                 line_marker->setColor(QColor(0, 0, 255));
 
-                QgsSymbol * symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
-                symbol->changeSymbolLayer(0, line_marker);
+                std::unique_ptr<QgsSymbol> symbol =QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
+                symbol->changeSymbolLayer(0, line_marker.release());
 
                 //set up a renderer for the layer
-                QgsSingleSymbolRenderer *mypRenderer = new QgsSingleSymbolRenderer(symbol);
-                vl->setRenderer(mypRenderer);
+                std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(symbol.release()));
+                vl->setRenderer(mypRenderer.release());
             }
             vl->blockSignals(false);
 
@@ -759,7 +760,7 @@ void HVL::create_vector_layer_edges(QString fname, QString layer_name, struct _f
             vl->serverProperties()->setTitle(layer_name + ": " + fname);
             setLabelFontSize(vl, 8);
 
-            QgsSimpleLineSymbolLayer* line_marker = new QgsSimpleLineSymbolLayer();
+            std::unique_ptr<QgsSimpleLineSymbolLayer> line_marker = std::make_unique<QgsSimpleLineSymbolLayer>();
             if (layer_name == QString("Mesh2D edges"))
             {
                 line_marker->setWidth(0.05);
@@ -771,12 +772,12 @@ void HVL::create_vector_layer_edges(QString fname, QString layer_name, struct _f
                 line_marker->setColor(QColor(255, 153, 204));
             }
 
-            QgsSymbol* symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
-            symbol->changeSymbolLayer(0, line_marker);
+            std::unique_ptr<QgsSymbol> symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
+            symbol->changeSymbolLayer(0, line_marker.release());
 
             //set up a renderer for the layer
-            QgsSingleSymbolRenderer* mypRenderer = new QgsSingleSymbolRenderer(symbol);
-            vl->setRenderer(mypRenderer);
+            std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(symbol.release()));
+            vl->setRenderer(mypRenderer.release());
             vl->blockSignals(false);
 
             add_layer_to_group(vl, treeGroup);
@@ -861,7 +862,7 @@ void HVL::create_vector_layer_observation_point(QString fname, QString layer_nam
             QString program_files = QProcessEnvironment::systemEnvironment().value("ProgramFiles", "");
             QString program_env = program_files + "/" + company + "/sgrid_ugrid";
 
-            QgsSymbol * marker = new QgsMarkerSymbol();
+            std::unique_ptr<QgsSymbol> marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
             if (std::string(obs_points->location_dim_name).find("lateral") != std::string::npos)
             {
                 QgsSvgMarkerSymbolLayer * simple_marker = new QgsSvgMarkerSymbolLayer(program_env + "/icons/lateral.svg");
@@ -880,7 +881,7 @@ void HVL::create_vector_layer_observation_point(QString fname, QString layer_nam
             }
 
             //set up a renderer for the layer
-            QgsSingleSymbolRenderer *mypRenderer = new QgsSingleSymbolRenderer(marker);
+            QgsSingleSymbolRenderer *mypRenderer = new QgsSingleSymbolRenderer(marker.release());
             vl->setRenderer(mypRenderer);
             vl->blockSignals(false);
 
@@ -977,7 +978,7 @@ void HVL::create_vector_layer_observation_polyline(QString fname, QString layer_
             vl->serverProperties()->setTitle(layer_name + ": " + fname);
             setLabelFontSize(vl, 8);
 
-            QgsSimpleLineSymbolLayer * line_marker = new QgsSimpleLineSymbolLayer();
+            std::unique_ptr<QgsSimpleLineSymbolLayer> line_marker = std::make_unique<QgsSimpleLineSymbolLayer>();
             line_marker->setWidth(0.75);
             if (std::string(obs_points->location_dim_name).find("structures") != std::string::npos)
             {
@@ -988,12 +989,12 @@ void HVL::create_vector_layer_observation_polyline(QString fname, QString layer_
                 line_marker->setColor(QColor(255, 0, 255));
             }
 
-            QgsSymbol * symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
-            symbol->changeSymbolLayer(0, line_marker);
+            std::unique_ptr<QgsSymbol> symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
+            symbol->changeSymbolLayer(0, line_marker.release());
 
             //set up a renderer for the layer
-            QgsSingleSymbolRenderer *mypRenderer = new QgsSingleSymbolRenderer(symbol);
-            vl->setRenderer(mypRenderer);
+            std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::make_unique<QgsSingleSymbolRenderer>(symbol.release());
+            vl->setRenderer(mypRenderer.release());
             vl->blockSignals(false);
 
             add_layer_to_group(vl, treeGroup);
@@ -1155,12 +1156,12 @@ void HVL::create_vector_layer_1D_structure(GRID * grid_file, JSON_READER * prop_
             simple_marker->setSize(5.0);
             simple_marker->setDataDefinedProperties(QgsPropertyCollection(QString("Bridge location")));
 
-            QgsSymbol* marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
+            std::unique_ptr<QgsSymbol> marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
             marker->changeSymbolLayer(0, simple_marker);
 
             //set up a renderer for the layer
-            QgsSingleSymbolRenderer* mypRenderer = new QgsSingleSymbolRenderer(marker);
-            vl->setRenderer(mypRenderer);
+            std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(marker.release()));
+            vl->setRenderer(mypRenderer.release());
             vl->blockSignals(false);
 
             add_layer_to_group(vl, subTreeGroup);
@@ -1246,12 +1247,12 @@ void HVL::create_vector_layer_1D_structure(GRID * grid_file, JSON_READER * prop_
             simple_marker->setSize(5.0);
             simple_marker->setDataDefinedProperties(QgsPropertyCollection(QString("Bridge pillar location")));
 
-            QgsSymbol* marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
+            std::unique_ptr<QgsSymbol> marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
             marker->changeSymbolLayer(0, simple_marker);
 
             //set up a renderer for the layer
-            QgsSingleSymbolRenderer* mypRenderer = new QgsSingleSymbolRenderer(marker);
-            vl->setRenderer(mypRenderer);
+            std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(marker.release()));
+            vl->setRenderer(mypRenderer.release());
             vl->blockSignals(false);
 
             add_layer_to_group(vl, subTreeGroup);
@@ -1376,12 +1377,12 @@ void HVL::create_vector_layer_1D_structure(GRID * grid_file, JSON_READER * prop_
             simple_marker->setSize(5.0);
             simple_marker->setDataDefinedProperties(QgsPropertyCollection(QString("Compound structure location")));
 
-            QgsSymbol* marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
+            std::unique_ptr<QgsSymbol> marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
             marker->changeSymbolLayer(0, simple_marker);
 
             //set up a renderer for the layer
-            QgsSingleSymbolRenderer* mypRenderer = new QgsSingleSymbolRenderer(marker);
-            vl->setRenderer(mypRenderer);
+            std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(marker.release()));
+            vl->setRenderer(mypRenderer.release());
             vl->blockSignals(false);
 
             add_layer_to_group(vl, subTreeGroup);
@@ -1463,16 +1464,16 @@ void HVL::create_vector_layer_1D_structure(GRID * grid_file, JSON_READER * prop_
             QString program_files = QProcessEnvironment::systemEnvironment().value("ProgramFiles", "");
             QString program_env = program_files + "/" + company + "/sgrid_ugrid";
 
-            QgsSvgMarkerSymbolLayer* simple_marker = new QgsSvgMarkerSymbolLayer(program_env + "icons/structure_culvert_1d.svg");
+            std::unique_ptr<QgsSvgMarkerSymbolLayer> simple_marker = std::unique_ptr<QgsSvgMarkerSymbolLayer>(new QgsSvgMarkerSymbolLayer(program_env + "icons/structure_culvert_1d.svg"));
             simple_marker->setSize(5.0);
             simple_marker->setDataDefinedProperties(QgsPropertyCollection(QString("Culvert location")));
 
-            QgsSymbol* marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
-            marker->changeSymbolLayer(0, simple_marker);
+            std::unique_ptr<QgsSymbol> marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
+            marker->changeSymbolLayer(0, simple_marker.release());
 
             //set up a renderer for the layer
-            QgsSingleSymbolRenderer* mypRenderer = new QgsSingleSymbolRenderer(marker);
-            vl->setRenderer(mypRenderer);
+            std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(marker.release()));
+            vl->setRenderer(mypRenderer.release());
             vl->blockSignals(false);
 
             add_layer_to_group(vl, subTreeGroup);
@@ -1562,12 +1563,12 @@ void HVL::create_vector_layer_1D_structure(GRID * grid_file, JSON_READER * prop_
             simple_marker->setSize(5.0);
             simple_marker->setDataDefinedProperties(QgsPropertyCollection(QString("Extra resistance location")));
 
-            QgsSymbol* marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
+            std::unique_ptr<QgsSymbol> marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
             marker->changeSymbolLayer(0, simple_marker);
 
             //set up a renderer for the layer
-            QgsSingleSymbolRenderer* mypRenderer = new QgsSingleSymbolRenderer(marker);
-            vl->setRenderer(mypRenderer);
+            std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(marker.release()));
+            vl->setRenderer(mypRenderer.release());
             vl->blockSignals(false);
 
             add_layer_to_group(vl, subTreeGroup);
@@ -1653,12 +1654,12 @@ void HVL::create_vector_layer_1D_structure(GRID * grid_file, JSON_READER * prop_
             simple_marker->setSize(5.0);
             simple_marker->setDataDefinedProperties(QgsPropertyCollection(QString("General structure location")));
 
-            QgsSymbol* marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
+            std::unique_ptr<QgsSymbol> marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
             marker->changeSymbolLayer(0, simple_marker);
 
             //set up a renderer for the layer
-            QgsSingleSymbolRenderer* mypRenderer = new QgsSingleSymbolRenderer(marker);
-            vl->setRenderer(mypRenderer);
+            std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(marker.release()));
+            vl->setRenderer(mypRenderer.release());
             vl->blockSignals(false);
 
             add_layer_to_group(vl, subTreeGroup);
@@ -1743,12 +1744,12 @@ void HVL::create_vector_layer_1D_structure(GRID * grid_file, JSON_READER * prop_
             simple_marker->setSize(5.0);
             simple_marker->setDataDefinedProperties(QgsPropertyCollection(QString("Inverted siphon location")));
 
-            QgsSymbol* marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
+        std::unique_ptr<QgsSymbol> marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
             marker->changeSymbolLayer(0, simple_marker);
 
             //set up a renderer for the layer
-            QgsSingleSymbolRenderer* mypRenderer = new QgsSingleSymbolRenderer(marker);
-            vl->setRenderer(mypRenderer);
+            std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(marker.release()));
+            vl->setRenderer(mypRenderer.release());
             vl->blockSignals(false);
 
             add_layer_to_group(vl, subTreeGroup);
@@ -1834,12 +1835,12 @@ void HVL::create_vector_layer_1D_structure(GRID * grid_file, JSON_READER * prop_
             simple_marker->setSize(5.0);
             simple_marker->setDataDefinedProperties(QgsPropertyCollection(QString("River weir location")));
 
-            QgsSymbol* marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
+            std::unique_ptr<QgsSymbol> marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
             marker->changeSymbolLayer(0, simple_marker);
 
             //set up a renderer for the layer
-            QgsSingleSymbolRenderer* mypRenderer = new QgsSingleSymbolRenderer(marker);
-            vl->setRenderer(mypRenderer);
+            std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(marker.release()));
+            vl->setRenderer(mypRenderer.release());
             vl->blockSignals(false);
 
             add_layer_to_group(vl, subTreeGroup);
@@ -1925,12 +1926,12 @@ void HVL::create_vector_layer_1D_structure(GRID * grid_file, JSON_READER * prop_
             simple_marker->setSize(5.0);
             simple_marker->setDataDefinedProperties(QgsPropertyCollection(QString("Pump location")));
 
-            QgsSymbol* marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
+            std::unique_ptr<QgsSymbol> marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
             marker->changeSymbolLayer(0, simple_marker);
 
             //set up a renderer for the layer
-            QgsSingleSymbolRenderer* mypRenderer = new QgsSingleSymbolRenderer(marker);
-            vl->setRenderer(mypRenderer);
+            std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(marker.release()));
+            vl->setRenderer(mypRenderer.release());
             vl->blockSignals(false);
 
             add_layer_to_group(vl, subTreeGroup);
@@ -2016,12 +2017,12 @@ void HVL::create_vector_layer_1D_structure(GRID * grid_file, JSON_READER * prop_
             simple_marker->setSize(5.0);
             simple_marker->setDataDefinedProperties(QgsPropertyCollection(QString("River weir location")));
 
-            QgsSymbol* marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
+            std::unique_ptr<QgsSymbol> marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
             marker->changeSymbolLayer(0, simple_marker);
 
             //set up a renderer for the layer
-            QgsSingleSymbolRenderer* mypRenderer = new QgsSingleSymbolRenderer(marker);
-            vl->setRenderer(mypRenderer);
+            std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(marker.release()));
+            vl->setRenderer(mypRenderer.release());
             vl->blockSignals(false);
 
             add_layer_to_group(vl, subTreeGroup);
@@ -2111,12 +2112,12 @@ void HVL::create_vector_layer_1D_structure(GRID * grid_file, JSON_READER * prop_
             simple_marker->setSize(5.0);
             simple_marker->setDataDefinedProperties(QgsPropertyCollection(QString("Weir location")));
 
-            QgsSymbol* marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
+            std::unique_ptr<QgsSymbol> marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
             marker->changeSymbolLayer(0, simple_marker);
 
             //set up a renderer for the layer
-            QgsSingleSymbolRenderer* mypRenderer = new QgsSingleSymbolRenderer(marker);
-            vl->setRenderer(mypRenderer);
+            std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(marker.release()));
+            vl->setRenderer(mypRenderer.release());
             vl->blockSignals(false);
 
             add_layer_to_group(vl, subTreeGroup);
@@ -2769,16 +2770,16 @@ void HVL::create_vector_layer_2D_observation_cross_section(GRID* grid_file, JSON
         vl->serverProperties()->setTitle(layer_name + ": " + QString::fromUtf8((token[token.size() - 1]).c_str()).trimmed());
         setLabelFontSize(vl, 8);
 
-        QgsSimpleLineSymbolLayer * line_marker = new QgsSimpleLineSymbolLayer();
+        std::unique_ptr<QgsSimpleLineSymbolLayer> line_marker = std::make_unique<QgsSimpleLineSymbolLayer>();
         line_marker->setWidth(0.75);
         line_marker->setColor(QColor(255, 0, 255));
 
-        QgsSymbol * symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
-        symbol->changeSymbolLayer(0, line_marker);
+        std::unique_ptr<QgsSymbol> symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
+        symbol->changeSymbolLayer(0, line_marker.release());
 
         //set up a renderer for the layer
-        QgsSingleSymbolRenderer * mypRenderer = new QgsSingleSymbolRenderer(symbol);
-        vl->setRenderer(mypRenderer);
+        std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(symbol.release()));
+        vl->setRenderer(mypRenderer.release());
         vl->blockSignals(false);
 
         add_layer_to_group(vl, subTreeGroup);
@@ -2952,16 +2953,16 @@ void HVL::create_vector_layer_structure(GRID * grid_file, JSON_READER * prop_tre
             setLabelFontSize(vl, 8);
         }
 
-        QgsSimpleLineSymbolLayer * line_marker = new QgsSimpleLineSymbolLayer();
+        std::unique_ptr<QgsSimpleLineSymbolLayer> line_marker = std::make_unique<QgsSimpleLineSymbolLayer>();
         line_marker->setWidth(0.75);
         line_marker->setColor(QColor(255, 0, 0));
 
-        QgsSymbol * symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
-        symbol->changeSymbolLayer(0, line_marker);
+        std::unique_ptr<QgsSymbol> symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
+        symbol->changeSymbolLayer(0, line_marker.release());
 
         //set up a renderer for the layer
-        QgsSingleSymbolRenderer *mypRenderer = new QgsSingleSymbolRenderer(symbol);
-        vl->setRenderer(mypRenderer);
+        std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(symbol.release()));
+        vl->setRenderer(mypRenderer.release());
         vl->blockSignals(false);
 
         add_layer_to_group(vl, subTreeGroup);
@@ -3054,16 +3055,16 @@ void HVL::create_vector_layer_drypoints(GRID * grid_file, JSON_READER * prop_tre
         vl->serverProperties()->setTitle(layer_name + ": " +  QString::fromUtf8((token[token.size() - 1]).c_str()).trimmed());
         setLabelFontSize(vl, 8);
 
-        QgsSimpleLineSymbolLayer * line_marker = new QgsSimpleLineSymbolLayer();
+        std::unique_ptr<QgsSimpleLineSymbolLayer> line_marker = std::make_unique<QgsSimpleLineSymbolLayer>();
         line_marker->setWidth(0.75);
         line_marker->setColor(QColor(1, 1, 1));  // black
 
-        QgsSymbol * symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
-        symbol->changeSymbolLayer(0, line_marker);
+        std::unique_ptr<QgsSymbol> symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
+        symbol->changeSymbolLayer(0, line_marker.release());
 
         //set up a renderer for the layer
-        QgsSingleSymbolRenderer *mypRenderer = new QgsSingleSymbolRenderer(symbol);
-        vl->setRenderer(mypRenderer);
+        std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::make_unique<QgsSingleSymbolRenderer>(symbol.release());
+        vl->setRenderer(mypRenderer.release());
         vl->blockSignals(false);
 
         add_layer_to_group(vl, subTreeGroup);
@@ -3222,10 +3223,10 @@ void HVL::create_vector_layer_1D_external_forcing(GRID * grid_file, JSON_READER 
                 simple_marker->setStrokeStyle(Qt::NoPen);
                 simple_marker->setColor(QColor(255, 165, 0));  //  orange
 
-                QgsSymbol* marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
+                std::unique_ptr<QgsSymbol> marker = QgsSymbol::defaultSymbol(Qgis::GeometryType::Point);
                 marker->changeSymbolLayer(0, simple_marker);
-                QgsSingleSymbolRenderer* myPointRenderer = new QgsSingleSymbolRenderer(marker);
-                vl_points->setRenderer(myPointRenderer);
+                std::unique_ptr<QgsSingleSymbolRenderer> myPointRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(marker.release()));
+                vl_points->setRenderer(myPointRenderer.release());
                 vl_points->blockSignals(false);
 
                 add_layer_to_group(vl_points, subTreeGroup);
@@ -3234,14 +3235,14 @@ void HVL::create_vector_layer_1D_external_forcing(GRID * grid_file, JSON_READER 
             if (vl_lines->featureCount() != 0)
             {
                 vl_lines->serverProperties()->setTitle(layer_name + ": " + QString::fromUtf8((token[token.size() - 1]).c_str()).trimmed());
-                QgsSimpleLineSymbolLayer* line_marker = new QgsSimpleLineSymbolLayer();
+                std::unique_ptr<QgsSimpleLineSymbolLayer> line_marker = std::make_unique<QgsSimpleLineSymbolLayer>();
                 line_marker->setWidth(0.75);
                 line_marker->setColor(QColor(255, 165, 0));  //  orange
 
-                QgsSymbol* symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
-                symbol->changeSymbolLayer(0, line_marker);
-                QgsSingleSymbolRenderer* myLineRenderer = new QgsSingleSymbolRenderer(symbol);
-                vl_lines->setRenderer(myLineRenderer);
+                std::unique_ptr<QgsSymbol> symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
+                symbol->changeSymbolLayer(0, line_marker.release());
+                std::unique_ptr<QgsSingleSymbolRenderer> myLineRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(symbol.release()));
+                vl_lines->setRenderer(myLineRenderer.release());
                 vl_lines->blockSignals(false);
 
                 add_layer_to_group(vl_lines, subTreeGroup);
@@ -3286,8 +3287,8 @@ void HVL::create_vector_layer_1D_external_forcing(GRID * grid_file, JSON_READER 
             lMyAttribField << QgsField("Boundary Id (1-based)", QMetaType::QString);
             nr_attrib_fields++;
 
-            QString uri = QString("MultiLineString?crs=epsg:") + QString::number(epsg_code);
-            vl = new QgsVectorLayer(uri, layer_name, "memory");
+            std::unique_ptr<QgsVectorLayer> vl_ptr = std::unique_ptr<QgsVectorLayer>(new QgsVectorLayer(QString("MultiLineString?crs=epsg:") + QString::number(epsg_code), layer_name, "memory"));
+            vl = vl_ptr.get();
             vl->blockSignals(true);
             vl->startEditing();
             dp_vl = vl->dataProvider();
@@ -3359,16 +3360,16 @@ void HVL::create_vector_layer_1D_external_forcing(GRID * grid_file, JSON_READER 
             vl->serverProperties()->setTitle(layer_name + ": " + QString::fromUtf8((token[token.size() - 1]).c_str()).trimmed());
             setLabelFontSize(vl, 8);
 
-            QgsSimpleLineSymbolLayer * line_marker = new QgsSimpleLineSymbolLayer();
+            std::unique_ptr<QgsSimpleLineSymbolLayer> line_marker = std::make_unique<QgsSimpleLineSymbolLayer>();
             line_marker->setWidth(0.75);
             line_marker->setColor(QColor(0, 204, 0));
 
-            QgsSymbol * symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
-            symbol->changeSymbolLayer(0, line_marker);
+            std::unique_ptr<QgsSymbol> symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
+            symbol->changeSymbolLayer(0, line_marker.release());
 
             //set up a renderer for the layer
-            QgsSingleSymbolRenderer *mypRenderer = new QgsSingleSymbolRenderer(symbol);
-            vl->setRenderer(mypRenderer);
+            std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(symbol.release()));
+            vl->setRenderer(mypRenderer.release());
             vl->blockSignals(false);
 
             add_layer_to_group(vl, subTreeGroup);
@@ -3479,16 +3480,16 @@ void HVL::create_vector_layer_1D_external_forcing(GRID * grid_file, JSON_READER 
             vl->serverProperties()->setTitle(layer_name + ": " + QString::fromUtf8((token[token.size() - 1]).c_str()).trimmed());
             setLabelFontSize(vl, 8);
 
-            QgsSimpleLineSymbolLayer * line_marker = new QgsSimpleLineSymbolLayer();
+            std::unique_ptr<QgsSimpleLineSymbolLayer> line_marker = std::make_unique<QgsSimpleLineSymbolLayer>();
             line_marker->setWidth(0.75);
             line_marker->setColor(QColor(0, 200, 255));
 
-            QgsSymbol * symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
-            symbol->changeSymbolLayer(0, line_marker);
+            std::unique_ptr<QgsSymbol> symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
+            symbol->changeSymbolLayer(0, line_marker.release());
 
             //set up a renderer for the layer
-            QgsSingleSymbolRenderer *mypRenderer = new QgsSingleSymbolRenderer(symbol);
-            vl->setRenderer(mypRenderer);
+            std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(symbol.release()));
+            vl->setRenderer(mypRenderer.release());
             vl->blockSignals(false);
 
             add_layer_to_group(vl, subTreeGroup);
@@ -3813,16 +3814,16 @@ void HVL::create_vector_layer_thin_dams(GRID * grid_file, JSON_READER * prop_tre
         vl->serverProperties()->setTitle(layer_name + ": " + QString::fromUtf8((token[token.size() - 1]).c_str()).trimmed());
         setLabelFontSize(vl, 8);
 
-        QgsSimpleLineSymbolLayer * line_marker = new QgsSimpleLineSymbolLayer();
+        std::unique_ptr<QgsSimpleLineSymbolLayer> line_marker = std::make_unique<QgsSimpleLineSymbolLayer>();
         line_marker->setWidth(0.75);
         line_marker->setColor(QColor(1, 1, 1));  // black
 
-        QgsSymbol * symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
-        symbol->changeSymbolLayer(0, line_marker);
+        std::unique_ptr<QgsSymbol> symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
+        symbol->changeSymbolLayer(0, line_marker.release());
 
         //set up a renderer for the layer
-        QgsSingleSymbolRenderer *mypRenderer = new QgsSingleSymbolRenderer(symbol);
-        vl->setRenderer(mypRenderer);
+        std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(symbol.release()));
+        vl->setRenderer(mypRenderer.release());
         vl->blockSignals(false);
 
         add_layer_to_group(vl, subTreeGroup);
@@ -3916,16 +3917,16 @@ void HVL::create_vector_layer_fixed_weir(GRID * grid_file, JSON_READER * prop_tr
         vl->serverProperties()->setTitle(layer_name + ": " + QString::fromUtf8((token[token.size() - 1]).c_str()).trimmed());
 
         setLabelFontSize(vl, 8);
-        QgsSimpleLineSymbolLayer * line_marker = new QgsSimpleLineSymbolLayer();
+        std::unique_ptr<QgsSimpleLineSymbolLayer> line_marker = std::make_unique<QgsSimpleLineSymbolLayer>();
         line_marker->setWidth(0.75);
         line_marker->setColor(QColor(128, 0, 128));
 
-        QgsSymbol * symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
-        symbol->changeSymbolLayer(0, line_marker);
+        std::unique_ptr<QgsSymbol> symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
+        symbol->changeSymbolLayer(0, line_marker.release());
 
         //set up a renderer for the layer
-        QgsSingleSymbolRenderer *mypRenderer = new QgsSingleSymbolRenderer(symbol);
-        vl->setRenderer(mypRenderer);
+        std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(symbol.release()));
+        vl->setRenderer(mypRenderer.release());
         vl->blockSignals(false);
 
         add_layer_to_group(vl, subTreeGroup);
@@ -4293,16 +4294,16 @@ void HVL::create_vector_layer_1D2D_link(JSON_READER * prop_tree, long epsg_code)
             vl->serverProperties()->setTitle(layer_name + ": " + QString::fromUtf8((token[token.size() - 1]).c_str()).trimmed());
             setLabelFontSize(vl, 8);
 
-            QgsSimpleLineSymbolLayer * line_marker = new QgsSimpleLineSymbolLayer();
+            std::unique_ptr<QgsSimpleLineSymbolLayer> line_marker = std::make_unique<QgsSimpleLineSymbolLayer>();
             line_marker->setWidth(0.25);
             line_marker->setColor(QColor(0, 0, 255));
 
-            QgsSymbol * symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
-            symbol->changeSymbolLayer(0, line_marker);
+            std::unique_ptr<QgsSymbol> symbol = QgsSymbol::defaultSymbol(Qgis::GeometryType::Line);
+            symbol->changeSymbolLayer(0, line_marker.release());
 
             //set up a renderer for the layer
-            QgsSingleSymbolRenderer *mypRenderer = new QgsSingleSymbolRenderer(symbol);
-            vl->setRenderer(mypRenderer);
+            std::unique_ptr<QgsSingleSymbolRenderer> mypRenderer = std::unique_ptr<QgsSingleSymbolRenderer>(new QgsSingleSymbolRenderer(symbol.release()));
+            vl->setRenderer(mypRenderer.release());
             vl->blockSignals(false);
 
             QgsLayerTree * treeRoot = QgsProject::instance()->layerTreeRoot();  // root is invisible
