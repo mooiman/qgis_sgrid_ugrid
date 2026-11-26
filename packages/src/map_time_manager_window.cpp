@@ -934,7 +934,7 @@ QVBoxLayout * MapTimeManagerWindow::create_vector_selection_2d_3d()
         m_crb_check_vec = new QCheckBox();  // color ramp button check box
         mRampButton_vec = new QgsColorRampButton();
         mRampButton_vec->setShowNull(false);
-        mRampButton->setColorRampFromName("Turbo");
+        mRampButton_vec->setColorRampFromName("Turbo");
         mRampButton_vec->setMaximumWidth(300);
 
         row += 1;

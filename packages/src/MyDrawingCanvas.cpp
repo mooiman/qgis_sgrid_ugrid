@@ -390,8 +390,8 @@ void MyCanvas::draw_data_at_node()
                     double edge_y_12 = 0.5 * (mesh2d->node[0]->y[p1] + mesh2d->node[0]->y[p2]);
                     double edge_x_23 = 0.5 * (mesh2d->node[0]->x[p2] + mesh2d->node[0]->x[p3]);
                     double edge_y_23 = 0.5 * (mesh2d->node[0]->y[p2] + mesh2d->node[0]->y[p3]);
-                    double edge_x_31 = 0.5 * (mesh2d->node[0]->x[p3] + mesh2d->node[0]->x[p0]);
-                    double edge_y_31 = 0.5 * (mesh2d->node[0]->y[p3] + mesh2d->node[0]->y[p0]);
+                    double edge_x_30 = 0.5 * (mesh2d->node[0]->x[p3] + mesh2d->node[0]->x[p0]);
+                    double edge_y_30 = 0.5 * (mesh2d->node[0]->y[p3] + mesh2d->node[0]->y[p0]);
                     double centre_x = 0.;
                     double centre_y = 0.;
                     for (int j = 0; j < nr_nodes_per_max_quad; j++)
@@ -413,10 +413,11 @@ void MyCanvas::draw_data_at_node()
                     vertex_y.push_back(edge_y_01);
                     vertex_x.push_back(centre_x);
                     vertex_y.push_back(centre_y);
-                    vertex_x.push_back(edge_x_31);
-                    vertex_y.push_back(edge_y_31);
+                    vertex_x.push_back(edge_x_30);
+                    vertex_y.push_back(edge_y_30);
                     // draw polygon
-                    double z = (z_value[p0] - m_z_min)/(m_z_max - m_z_min);
+                    double z_tmp = (9. * z_value[p0] + 3. * z_value[p1] + z_value[p2] + 3. * z_value[p3])/16.;
+                    double z = (z_tmp - m_z_min)/(m_z_max - m_z_min);
                     QColor col = m_color_ramp->color(std::clamp(z,0.0,1.0));
                     this->setFillColor(col);
                     this->drawPolygon(vertex_x, vertex_y);
@@ -425,9 +426,9 @@ void MyCanvas::draw_data_at_node()
                     // determine the polygons [p, edge, centre, edge]
                     vertex_x.clear();
                     vertex_y.clear();
-                    p0 = mesh2d->face_nodes[i][1];
-                    vertex_x.push_back(mesh2d->node[0]->x[p0]);
-                    vertex_y.push_back(mesh2d->node[0]->y[p0]);
+                    p1 = mesh2d->face_nodes[i][1];
+                    vertex_x.push_back(mesh2d->node[0]->x[p1]);
+                    vertex_y.push_back(mesh2d->node[0]->y[p1]);
                     vertex_x.push_back(edge_x_12);
                     vertex_y.push_back(edge_y_12);
                     vertex_x.push_back(centre_x);
@@ -435,7 +436,8 @@ void MyCanvas::draw_data_at_node()
                     vertex_x.push_back(edge_x_01);
                     vertex_y.push_back(edge_y_01);
                     // draw polygon
-                    z = (z_value[p0] - m_z_min)/(m_z_max - m_z_min);
+                    z_tmp = (3. * z_value[p0] + 9. * z_value[p1] + 3. * z_value[p2] + 1. * z_value[p3])/16.;
+                    z = (z_tmp - m_z_min)/(m_z_max - m_z_min);
                     col = m_color_ramp->color(std::clamp(z,0.0,1.0));
                     this->setFillColor(col);
                     this->drawPolygon(vertex_x, vertex_y);
@@ -444,9 +446,9 @@ void MyCanvas::draw_data_at_node()
                     // determine the polygons [p, edge, centre, edge]
                     vertex_x.clear();
                     vertex_y.clear();
-                    p0 = mesh2d->face_nodes[i][2];
-                    vertex_x.push_back(mesh2d->node[0]->x[p0]);
-                    vertex_y.push_back(mesh2d->node[0]->y[p0]);
+                    p2 = mesh2d->face_nodes[i][2];
+                    vertex_x.push_back(mesh2d->node[0]->x[p2]);
+                    vertex_y.push_back(mesh2d->node[0]->y[p2]);
                     vertex_x.push_back(edge_x_23);
                     vertex_y.push_back(edge_y_23);
                     vertex_x.push_back(centre_x);
@@ -454,7 +456,8 @@ void MyCanvas::draw_data_at_node()
                     vertex_x.push_back(edge_x_12);
                     vertex_y.push_back(edge_y_12);
                     // draw polygon
-                    z = (z_value[p0] - m_z_min)/(m_z_max - m_z_min);
+                    z_tmp = (1. * z_value[p0] + 3. * z_value[p1] + 9.* z_value[p2] + 3. * z_value[p3])/16.;
+                    z = (z_tmp - m_z_min)/(m_z_max - m_z_min);
                     col = m_color_ramp->color(std::clamp(z,0.0,1.0));
                     this->setFillColor(col);
                     this->drawPolygon(vertex_x, vertex_y);
@@ -463,17 +466,18 @@ void MyCanvas::draw_data_at_node()
                     // determine the polygons [p, edge, centre, edge]
                     vertex_x.clear();
                     vertex_y.clear();
-                    p0 = mesh2d->face_nodes[i][3];
-                    vertex_x.push_back(mesh2d->node[0]->x[p0]);
-                    vertex_y.push_back(mesh2d->node[0]->y[p0]);
-                    vertex_x.push_back(edge_x_31);
-                    vertex_y.push_back(edge_y_31);
+                    p3 = mesh2d->face_nodes[i][3];
+                    vertex_x.push_back(mesh2d->node[0]->x[p3]);
+                    vertex_y.push_back(mesh2d->node[0]->y[p3]);
+                    vertex_x.push_back(edge_x_30);
+                    vertex_y.push_back(edge_y_30);
                     vertex_x.push_back(centre_x);
                     vertex_y.push_back(centre_y);
                     vertex_x.push_back(edge_x_23);
                     vertex_y.push_back(edge_y_23);
                     // draw polygon
-                    z = (z_value[p0] - m_z_min)/(m_z_max - m_z_min);
+                    z_tmp = (3. * z_value[p0] + 1. * z_value[p1] + 3.* z_value[p2] + 9. * z_value[p3])/16.;
+                    z = (z_tmp - m_z_min)/(m_z_max - m_z_min);
                     col = m_color_ramp->color(std::clamp(z,0.0,1.0));
                     this->setFillColor(col);
                     this->drawPolygon(vertex_x, vertex_y);

@@ -217,7 +217,7 @@ struct _mesh2d {
     struct _feature ** node;
     struct _edge ** edge;
     struct _feature ** face;  // face: the location of the mass centre
-    std::vector<std::vector<int>> face_nodes;  // face: the location of the mass centre
+    std::vector<std::vector<int>> face_nodes;
 };
 
 struct _mesh1d {
