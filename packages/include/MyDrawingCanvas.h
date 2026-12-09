@@ -297,6 +297,7 @@ private:
     double m_vec_length;
     vector_quantity m_vector_draw;
     QgsColorRamp * m_color_ramp;
+    QgsColorRamp * m_dir_color_ramp;
 
     bool m_permuted;
 };

@@ -1452,14 +1452,21 @@ void MyCanvas::determine_min_max(double * z, size_t length, double * z_min, doub
 {
     *z_min = INFINITY;
     *z_max = -INFINITY;
+
+    for (size_t i = 0; i < length; i++)
+    {
+        if (z[i] != missing_value)
+        {
+            *z_min = min(*z_min, z[i]);
+            *z_max = max(*z_max, z[i]);
+        }
+    }
     if (m_property->get_dynamic_legend())
     {
         for (size_t i = 0; i < length; i++)
         {
             if (z[i] != missing_value)
             {
-                *z_min = min(*z_min, z[i]);
-                *z_max = max(*z_max, z[i]);
                 double z_tmp = (z[i] - *z_min)/(*z_max - *z_min);
                 rgb_color[i] = m_color_ramp->color(std::clamp(z_tmp,0.0,1.0));
             }
