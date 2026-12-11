@@ -3,6 +3,7 @@ QGIS plugin to plot 1D, 1D2D and 2D time series map results as animation. The ma
 
 ![alt tag](doc/pictures/oosterschelde_velocity_arrow.png)
 
+## Animation
 A short animation in QGIS 4.2.2 of the capabilities of the qgis_sgrid_ugrid plugin;
 [▶️ View animation](media/sgrid_ugrid_oosterschelde.mp4)
 
