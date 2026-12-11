@@ -1920,7 +1920,7 @@ void MyCanvas::drawMultiPoint(vector<double> xs, vector<double> ys, vector<QColo
                 // Draw a 'plus' symbol on screen.
                 colour = QColor(rgb[k]).rgba();
                 buffer_[i - 1 + j   *sizeI] = colour;
-                buffer_[i + j   *sizeI] = colour;
+                buffer_[i + j       *sizeI] = colour;
                 buffer_[i + 1 + j   *sizeI] = colour;
                 buffer_[i + (j - 1)*sizeI] = colour;
                 buffer_[i + (j + 1)*sizeI] = colour;
